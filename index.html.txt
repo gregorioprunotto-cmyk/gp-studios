@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Portfolio</title>
+
+ <!-- Font: una serif elegante e una sans più street -->
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+
+ <style>
+   :root {
+     /* Palette ispirata a Wes Anderson:
+        toni pastello però caldi, leggermente vintage */
+     --bg-main: #e9d8c7;      /* beige rosato/champagne */
+     --bg-alt:  #d7a97c;      /* ocra / caramello chiaro */
+     --accent:  #3d5c57;      /* verde petrolio desaturato */
+     --accent-light: #5f7f79; /* versione più chiara per hover */
+     --ink-dark: #3a2b22;     /* marrone cacao */
+     --ink-light: #fff8f0;    /* panna */
+     --chip-bg: #c57f6a;      /* rosa mattone polveroso */
+     --border-col: rgba(58,43,34,0.18);
+
+     --radius-card: 14px;
+     --radius-btn: 999px;
+
+     --section-pad: clamp(3rem, 4vw, 5rem);
+     --max-width: 1200px;
+   }
+
+   * {
+     box-sizing: border-box;
+     -webkit-font-smoothing: antialiased;
+   }
+
+   body {
+     margin: 0;
+     background-color: var(--bg-main);
+     color: var(--ink-dark);
+     font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+     line-height: 1.4;
+   }
+
+   img {
+     max-width: 100%;
+     display: block;
+   }
+
+   /* NAVBAR --------------------------------------- */
+   header {
+     position: sticky;
+     top: 0;
+     z-index: 999;
+     background-color: rgba(231,215,198,0.8);
+     backdrop-filter: blur(12px);
+     border-bottom: 1px solid var(--border-col);
+   }
+
+   .nav {
+     max-width: var(--max-width);
+     margin: 0 auto;
+     padding: 1rem var(--section-pad);
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     font-size: 0.95rem;
+     flex-wrap: wrap;
+     row-gap: .75rem;
+   }
+
+   .brand {
+     font-family: "Playfair Display", serif;
+     font-weight: 600;
+     font-size: 1.1rem;
+     color: var(--ink-dark);
+     letter-spacing: -0.02em;
+     display: flex;
+     align-items: baseline;
+     gap: .5rem;
+   }
+
+   .brand-tag {
+     background-color: var(--chip-bg);
+     color: var(--ink-light);
+     font-size: .7rem;
+     font-weight: 500;
+     padding: .3rem .6rem;
+     border-radius: var(--radius-btn);
+     line-height: 1;
+   }
+
+   nav ul {
+     list-style: none;
+     display: flex;
+     gap: 1.5rem;
+     margin: 0;
+     padding: 0;
+     flex-wrap: wrap;
+   }
+
+   nav a {
+     text-decoration: none;
+     color: var(--ink-dark);
+     font-weight: 500;
+     position: relative;
+   }
+
+   nav a::after {
+     content: "";
+     position: absolute;
+     left: 0;
+     bottom: -2px;
+     width: 0%;
+     height: 2px;
+     background-color: var(--ink-dark);
+     transition: width .2s ease;
+     border-radius: 2px;
+   }
+
+   nav a:hover::after {
+     width: 100%;
+   }
+
+   .cta-nav {
+     background-color: var(--accent);
+     color: var(--ink-light);
+     border-radius: var(--radius-btn);
+     padding: .6rem 1rem;
+     font-size: .8rem;
+     line-height: 1.1;
+     font-weight: 500;
+     text-decoration: none;
+     border: 1px solid var(--ink-dark);
+     box-shadow: 0 2px 0 rgba(0,0,0,.4);
+     transition: all .15s;
+   }
+
+   .cta-nav:hover {
+     background-color: var(--accent-light);
+     translate: 0 -1px;
+     box-shadow: 0 4px 0 rgba(0,0,0,.4);
+   }
+
+   /* LAYOUT UTILS --------------------------------- */
+   .section {
+     padding: var(--section-pad);
+   }
+
+   .container {
+     max-width: var(--max-width);
+     margin: 0 auto;
+   }
+
+   .section-label {
+     display: inline-block;
+     font-size: .7rem;
+     text-transform: uppercase;
+     letter-spacing: .08em;
+     font-weight: 500;
+     background-color: var(--accent);
+     color: var(--ink-light);
+     border-radius: var(--radius-btn);
+     padding: .4rem .75rem .45rem;
+     line-height: 1;
+     border: 1px solid rgba(0,0,0,.4);
+     box-shadow: 0 2px 0 rgba(0,0,0,.4);
+   }
+
+   h1, h2, h3 {
+     font-family: "Playfair Display", serif;
+     font-weight: 500;
+     line-height: 1.15;
+     color: var(--ink-dark);
+     letter-spacing: -0.03em;
+     margin: 0 0 1rem;
+   }
+
+   h1 {
+     font-size: clamp(2.4rem, 2vw + 2rem, 3.2rem);
+     font-weight: 600;
+   }
+
+   h2 {
+     font-size: clamp(1.8rem, 1vw + 1.4rem, 2.2rem);
+   }
+
+   p {
+     font-size: 1rem;
+     max-width: 60ch;
+     margin: 0 0 1rem;
+   }
+
+   /* HERO / HOME --------------------------------- */
+   .hero {
+     display: grid;
+     grid-template-columns: minmax(0,1fr) minmax(0,420px);
+     align-items: center;
+     gap: clamp(2rem,3vw,4rem);
+   }
+
+   .hero-left > *:not(:last-child){
+     margin-bottom: 1.5rem;
+   }
+
+   .hero-badge-row {
+     display: flex;
+     flex-wrap: wrap;
+     gap: .5rem;
+     font-size: .8rem;
+   }
+
+   .hero-badge {
+     background-color: var(--bg-alt);
+     border-radius: var(--radius-btn);
+     border: 1px solid rgba(0,0,0,.4);
+     box-shadow: 0 2px 0 rgba(0,0,0,.4);
+     padding: .4rem .75rem .45rem;
+     line-height: 1.1;
+     font-weight: 500;
+     color: var(--ink-light);
+     text-shadow: 0 1px 0 rgba(0,0,0,.4);
+   }
+
+   .hero-title-accent {
+     display: inline-block;
+     background-color: var(--chip-bg);
+     color: var(--ink-light);
+     padding: .2rem .5rem .3rem;
+     border-radius: var(--radius-btn);
+     font-size: .7em;
+     line-height: 1.1;
+     font-weight: 500;
+     border: 1px solid rgba(0,0,0,.4);
+     box-shadow: 0 2px 0 rgba(0,0,0,.4);
+     vertical-align: middle;
+   }
+
+   .hero-cta-row {
+     display: flex;
+     flex-wrap: wrap;
+     gap: .75rem;
+   }
+
+   .btn-main {
+     background-color: var(--accent);
+     color: var(--ink-light);
+     border-radius: var(--radius-btn);
+     padding: .8rem 1.2rem;
+     font-size: .9rem;
+     line-height: 1.1;
+     font-weight: 500;
+     text-decoration: none;
+     border: 1px solid var(--ink-dark);
+     box-shadow: 0 3px 0 rgba(0,0,0,.4);
+     transition: all .15s;
+   }
+
+   .btn-main:hover {
+     background-color: var(--accent-light);
+     translate: 0 -1px;
+     box-shadow: 0 5px 0 rgba(0,0,0,.4);
+   }
+
+   .btn-ghost {
+     background-color: transparent;
+     color: var(--ink-dark);
+     border-radius: var(--radius-btn);
+     padding: .8rem 1.2rem;
+     font-size: .9rem;
+     line-height: 1.1;
+     font-weight: 500;
+     text-decoration: none;
+     border: 1px solid var(--ink-dark);
+     box-shadow: 0 3px 0 rgba(0,0,0,.25);
+     background-image: radial-gradient(circle at 10% 10%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 60%);
+     transition: all .15s;
+   }
+
+   .btn-ghost:hover {
+     translate: 0 -1px;
+     box-shadow: 0 5px 0 rgba(0,0,0,.25);
+   }
+
+   .hero-card {
+     background-color: var(--bg-alt);
+     color: var(--ink-light);
+     border-radius: var(--radius-card);
+     padding: 1.5rem 1.5rem 1.25rem;
+     border: 1px solid rgba(0,0,0,.4);
+     box-shadow:
+       0 30px 60px rgba(0,0,0,.35),
+       0 4px 0 rgba(0,0,0,.4);
+     position: relative;
+     overflow: hidden;
+     display: flex;
+     flex-direction: column;
+     gap: 1rem;
+   }
+
+   .hero-card-header {
+     font-family: "Playfair Display", serif;
+     font-size: 1.1rem;
+     font-weight: 600;
+     line-height: 1.2;
+     display: flex;
+     align-items: flex-start;
+     justify-content: space-between;
+     gap: .5rem;
+     color: var(--ink-light);
+   }
+
+   .hero-card-tag {
+     background-color: var(--accent);
+     border-radius: var(--radius-btn);
+     font-size: .7rem;
+     line-height: 1.1;
+     font-weight: 500;
+     padding: .4rem .6rem .45rem;
+     border: 1px solid rgba(0,0,0,.4);
+     box-shadow: 0 2px 0 rgba(0,0,0,.4);
+     white-space: nowrap;
+   }
+
+   .hero-card-body {
+     font-size: .9rem;
+     line-height: 1.4;
+     color: var(--ink-light);
+     opacity: .9;
+     font-family: "Space Grotesk", sans-serif;
+   }
+
+   .hero-stats-row {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 1rem 2rem;
+     font-family: "Space Grotesk", sans-serif;
+   }
+
+   .stat-block {
+     display: flex;
+     flex-direction: column;
+     line-height: 1.1;
+   }
+
+   .stat-num {
+     font-size: 1.4rem;
+     font-weight: 600;
+     color: var(--ink-light);
+     text-shadow: 0 2px 0 rgba(0,0,0,.4);
+   }
+
+   .stat-label {
+     font-size: .7rem;
+     font-weight: 500;
+     color: var(--ink-light);
+     opacity: .8;
+     text-transform: uppercase;
+     letter-spacing: .08em;
+   }
+
+   /* ABOUT --------------------------------------- */
+   .about-grid {
+     display: grid;
+     grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+     gap: clamp(2rem,3vw,4rem);
+     align-items: start;
+   }
+
+   .about-text p {
+     font-size: 1rem;
+     line-height: 1.5;
+     margin-bottom: 1.25rem;
+   }
+
+   .about-card {
+     background-color: var(--ink-dark);
+     color: var(--ink-light);
+     border-radius: var(--radius-card);
+     padding: 1.5rem;
+     border: 1px solid rgba(0,0,0,.6);
+     box-shadow:
+       0 30px 60px rgba(0,0,0,.5),
+       0 4px 0 rgba(0,0,0,.8);
+   }
+
+   .about-card h3 {
+     font-family: "Space Grotesk", sans-serif;
+     font-size: .8rem;
+     font-weight: 600;
+     text-transform: uppercase;
+     letter-spacing: .08em;
+     line-height: 1.2;
+     margin: 0 0 .75rem;
+     color: var(--bg-main);
+   }
+
+   .skills-list {
+     display: flex;
+     flex-wrap: wrap;
+     gap: .5rem;
+   }
+
+   .skill-chip {
+     background-color: var(--bg-alt);
+     color: var(--ink-light);
+     border-radius: var(--radius-btn);
+     font-size: .7rem;
+     font-weight: 500;
+     line-height: 1.1;
+     padding: .5rem .75rem .55rem;
+     border: 1px solid rgba(0,0,0,.6);
+     box-shadow: 0 2px 0 rgba(0,0,0,.8);
+     white-space: nowrap;
+   }
+
+   /* PORTFOLIO ----------------------------------- */
+   .portfolio-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(min(100%,320px),1fr));
+     gap: 1.5rem;
+     margin-top: 2rem;
+   }
+
+   .project-card {
+     background-color: var(--ink-light);
+     border-radius: var(--radius-card);
+     border: 1px solid var(--border-col);
+     box-shadow:
+       0 20px 40px rgba(0,0,0,.18),
+       0 3px 0 rgba(0,0,0,.4);
+     overflow: hidden;
+     display: flex;
+     flex-direction: column;
+   }
+
+   .project-media {
+     background: repeating-linear-gradient(
+       -45deg,
+       var(--bg-alt) 0 10px,
+       var(--chip-bg) 10px 20px
+     );
+     color: var(--ink-light);
+     min-height: 160px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-family: "Playfair Display", serif;
+     font-size: 1.1rem;
+     font-weight: 600;
+     text-align: center;
+     padding: 1rem;
+     line-height: 1.3;
+     text-shadow: 0 2px 0 rgba(0,0,0,.4);
+   }
+
+   .project-body {
+     padding: 1rem 1.25rem 1.25rem;
+     flex-grow: 1;
+     display: flex;
+     flex-direction: column;
+   }
+
+   .project-headline {
+     font-family: "Playfair Display", serif;
+     font-size: 1.2rem;
+     font-weight: 600;
+     color: var(--ink-dark);
+     line-height: 1.25;
+     margin-bottom: .5rem;
+     letter-spacing: -0.03em;
+   }
+
+   .project-desc {
+     font-size: .9rem;
+     line-height: 1.4;
+     color: var(--ink-dark);
+     opacity: .8;
+     flex-grow: 1;
+     margin-bottom: 1rem;
+   }
+
+   .project-tags {
+     display: flex;
+     flex-wrap: wrap;
+     gap: .5rem;
+     font-size: .7rem;
+     line-height: 1.1;
+     font-weight: 500;
+   }
+
+   .tag-chip {
+     background-color: var(--accent);
+     color: var(--ink-light);
+     border-radius: var(--radius-btn);
+     padding: .45rem .7rem .5rem;
+     border: 1px solid rgba(0,0,0,.4);
+     box-shadow: 0 2px 0 rgba(0,0,0,.4);
+     white-space: nowrap;
+   }
+
+   /* FOOTER -------------------------------------- */
+   footer {
+     background-color: var(--ink-dark);
+     color: var(--ink-light);
+     margin-top: var(--section-pad);
+     padding: 3rem var(--section-pad) 4rem;
+     border-top: 1px solid rgba(0,0,0,.6);
+     box-shadow: 0 -4px 0 rgba(0,0,0,.8),
+                 0 -30px 60px rgba(0,0,0,.6);
+   }
+
+   .footer-inner {
+     max-width: var(--max-width);
+     margin: 0 auto;
+     display: grid;
+     grid-template-columns: minmax(0,1fr) auto;
+     gap: 2rem;
+     align-items: end;
+   }
+
+   .footer-left h2 {
+     color: var(--ink-light);
+     margin-bottom: .75rem;
+   }
+
+   .footer-left p {
+     color: var(--ink-light);
+     font-size: .9rem;
+     line-height: 1.4;
+     opacity: .8;
+     margin-bottom: 1rem;
+   }
+
+   .footer-right {
+     text-align: right;
+     font-size: .8rem;
+     line-height: 1.4;
+     color: var(--ink-light);
+     opacity: .7;
+   }
+
+   .social-row {
+     display: flex;
+     flex-wrap: wrap;
+     gap: .75rem;
+   }
+
+   .social-link {
+     color: var(--ink-light);
+     text-decoration: none;
+     border: 1px solid rgba(255,255,255,.4);
+     border-radius: var(--radius-btn);
+     padding: .5rem .8rem .55rem;
+     font-size: .8rem;
+     line-height: 1.1;
+     font-weight: 500;
+     display: inline-block;
+     box-shadow: 0 2px 0 rgba(0,0,0,.8);
+     background-image:
+       radial-gradient(circle at 10% 10%,rgba(255,255,255,.25) 0%,rgba(255,255,255,0) 60%);
+   }
+
+   .social-link:hover {
+     background-color: rgba(255,255,255,.07);
+   }
+
+   @media (max-width: 900px){
+     .hero {
+       grid-template-columns: 1fr;
+     }
+     .about-grid {
+       grid-template-columns: 1fr;
+     }
+     .footer-inner {
+       grid-template-columns: 1fr;
+       text-align: left;
+     }
+     .footer-right {
+       text-align: left;
+     }
+     nav ul {
+       gap: 1rem 1.25rem;
+     }
+   }
+
+   @media (max-width: 480px){
+     .hero-stats-row {
+       gap: 1rem;
+     }
+     .stat-num {
+       font-size: 1.2rem;
+     }
+   }
+
+ </style>
+</head>
+<body>
+
+ <!-- NAVBAR -->
+ <header>
+   <div class="nav">
+     <div class="brand">
+       <span class="brand-name">Il Mio Portfolio</span>
+       <span class="brand-tag">since 2025</span>
+     </div>
+
+     <nav>
+       <ul>
+         <li><a href="#home">Home</a></li>
+         <li><a href="#about">About</a></li>
+         <li><a href="#portfolio">Portfolio</a></li>
+         <li><a class="cta-nav" href="#contact">Contattami</a></li>
+       </ul>
+     </nav>
+   </div>
+ </header>
+
+ <!-- HERO / HOME -->
+ <section class="section" id="home">
+   <div class="container hero">
+
+     <div class="hero-left">
+       <div class="hero-badge-row">
+         <div class="hero-badge">Design</div>
+         <div class="hero-badge">Creatività</div>
+         <div class="hero-badge">Street Attitude</div>
+       </div>
+
+       <h1>
+         Nome Cognome
+         <span class="hero-title-accent">Portfolio</span>
+       </h1>
+
+       <p style="font-size:1.05rem; max-width:50ch; line-height:1.45;">
+         Identità visive pulite ma con carattere. Direzione creativa con estetica cinematografica
+         e gusto streetwear. Creo visual che la gente vuole indossare, non solo guardare.
+       </p>
+
+       <div class="hero-cta-row">
+         <a class="btn-main" href="#portfolio">Vedi i lavori ↓</a>
+         <a class="btn-ghost" href="#about">Chi sono</a>
+       </div>
+
+       <div class="hero-stats-row">
+         <div class="stat-block">
+           <span class="stat-num">+24</span>
+           <span class="stat-label">Brand seguiti</span>
+         </div>
+         <div class="stat-block">
+           <span class="stat-num">5+ yrs</span>
+           <span class="stat-label">Esperienza creativa</span>
+         </div>
+         <div class="stat-block">
+           <span class="stat-num">100%</span>
+           <span class="stat-label">Vibes curate</span>
+         </div>
+       </div>
+     </div>
+
+     <aside class="hero-card">
+       <div class="hero-card-header">
+         <div style="display:flex;flex-direction:column;gap:.4rem;">
+           <span>Direzione Creativa &amp; Visual Identity</span>
+           <span style="font-size:.8rem;font-family:'Space Grotesk',sans-serif;font-weight:500;line-height:1.3;opacity:.8;">
+             Packaging, loghi, moodboard estetica “film d’autore”, capsule streetwear limited.
+           </span>
+         </div>
+         <div class="hero-card-tag">Disponibile</div>
+       </div>
+
+       <div class="hero-card-body">
+         “Nessun template riciclato. Ogni progetto è pensato per sembrare già un cult.”
+       </div>
+
+       <div class="hero-stats-row" style="margin-top:.5rem;">
+         <div class="stat-block">
+           <span class="stat-num">↑</span>
+           <span class="stat-label">Brand Awareness</span>
+         </div>
+         <div class="stat-block">
+           <span class="stat-num">Sales</span>
+           <span class="stat-label">+ conversion</span>
+         </div>
+         <div class="stat-block">
+           <span class="stat-num">Aesthetic</span>
+           <span class="stat-label">coerenza totale</span>
+         </div>
+       </div>
+     </aside>
+
+   </div>
+ </section>
+
+ <!-- ABOUT -->
+ <section class="section" id="about">
+   <div class="container about-grid">
+     <div class="about-text">
+       <div class="section-label">About</div>
+       <h2>Chi sono</h2>
+       <p>
+         Sono un* designer / art director con un’ossessione: creare identità visive
+         che vivono dentro la cultura, non solo nel pitch deck.
+       </p>
+       <p>
+         Prendo riferimenti da cinema d’autore anni ’70, riviste indipendenti,
+         merch da tour, tipografia tipica dei poster serigrafati
+         e li mischio con un linguaggio moderno, leggibile e commerciale.
+         Risultato: estetica premium, ma con denti.
+       </p>
+       <p>
+         Lavoro su branding, loghi, palette cromatiche, direzione creativa
+         di shooting/lookbook, grafiche per capsule streetwear in edizione limitata,
+         key visuals per campagne social, landing page e pitch deck
+         per startup che vogliono sembrare già affermate.
+       </p>
+
+       <div style="margin-top:2rem;">
+         <a class="btn-main" href="#contact">Parliamo del tuo progetto</a>
+       </div>
+     </div>
+
+     <div class="about-card">
+       <h3>Competenze chiave</h3>
+       <div class="skills-list">
+         <div class="skill-chip">Brand Identity</div>
+         <div class="skill-chip">Logo Design</div>
+         <div class="skill-chip">Direzione Creativa</div>
+         <div class="skill-chip">Streetwear Graphics</div>
+         <div class="skill-chip">Lookbook / Campaign</div>
+         <div class="skill-chip">Web Visual System</div>
+         <div class="skill-chip">Pitch Deck Styling</div>
+       </div>
+
+       <h3 style="margin-top:2rem;">Per chi lavoro</h3>
+       <div class="skills-list">
+         <div class="skill-chip">Fashion / Streetwear</div>
+         <div class="skill-chip">Beauty / Skincare</div>
+         <div class="skill-chip">Musica / Eventi</div>
+         <div class="skill-chip">Startup Tech</div>
+         <div class="skill-chip">Food Brands</div>
+       </div>
+
+       <h3 style="margin-top:2rem;">Valore</h3>
+       <p style="font-size:.9rem; line-height:1.4; color:var(--bg-main); opacity:.9;">
+         Aiuto brand emergenti a sembrare già iconici.  
+         Aiuto brand già iconici a non sembrare vecchi.
+       </p>
+     </div>
+   </div>
+ </section>
+
+ <!-- PORTFOLIO -->
+ <section class="section" id="portfolio">
+   <div class="container">
+     <div class="section-label">Portfolio</div>
+     <h2>Selezione lavori</h2>
+     <p style="max-width:60ch;">
+       Una piccola selezione curata. Ogni progetto ha una storia,
+       una palette e un tono. Qui sotto trovi branding, capsule,
+       campagne e visual system digitali. (Puoi sostituire i blocchi
+       con immagini reali dei tuoi lavori.)
+     </p>
+
+     <div class="portfolio-grid">
+
+       <!-- Progetto 1 -->
+       <article class="project-card">
+         <div class="project-media">
+           BRAND / PACKAGING
+         </div>
+         <div class="project-body">
+           <div class="project-headline">
+             “Luna Skincare”
+           </div>
+           <div class="project-desc">
+             Rebranding completo per un marchio beauty indie:
+             naming linee prodotto, palette desaturata,
+             packaging minimal con vibe farmacia luxury anni ’60.
+           </div>
+           <div class="project-tags">
+             <span class="tag-chip">Brand Identity</span>
+             <span class="tag-chip">Packaging</span>
+             <span class="tag-chip">Art Direction</span>
+           </div>
+         </div>
+       </article>
+
+       <!-- Progetto 2 -->
+       <article class="project-card">
+         <div class="project-media">
+           STREET / MERCH DROP
+         </div>
+         <div class="project-body">
+             <div class="project-headline">
+               Capsule “Midnight Supply”
+             </div>
+             <div class="project-desc">
+               Grafica per capsule hoodie + tee in tiratura limitata,
+               ispirata alle insegne notturne delle officine meccaniche.
+               Lookbook scattato in pellicola 35mm.
+             </div>
+             <div class="project-tags">
+               <span class="tag-chip">Streetwear</span>
+               <span class="tag-chip">Lookbook</span>
+               <span class="tag-chip">Typography</span>
+             </div>
+         </div>
+       </article>
+
+       <!-- Progetto 3 -->
+       <article class="project-card">
+         <div class="project-media">
+           DIGITAL / LANDING
+         </div>
+         <div class="project-body">
+             <div class="project-headline">
+               Sito Pre-Lancio Startup Tech
+             </div>
+             <div class="project-desc">
+               Landing page con tono premium-calm per una startup AI.
+               Tipografia serif cinematografica + sans tecnica,
+               palette tenue no-fluo per sembrare affidabile ma nuova.
+             </div>
+             <div class="project-tags">
+               <span class="tag-chip">Web Visual</span>
+               <span class="tag-chip">Hero Design</span>
+               <span class="tag-chip">Pitch Ready</span>
+             </div>
+         </div>
+       </article>
+
+       <!-- Progetto 4 -->
+       <article class="project-card">
+         <div class="project-media">
+           EVENT / MUSIC ID
+         </div>
+         <div class="project-body">
+             <div class="project-headline">
+               Festival “Soft Noise”
+             </div>
+             <div class="project-desc">
+               Identità evento musicale boutique:
+               poster, pass staff, grafiche palco LED, social assets.
+               Estetica pellicola 16mm + colori crema/marrone.
+             </div>
+             <div class="project-tags">
+               <span class="tag-chip">Event Branding</span>
+               <span class="tag-chip">Poster Design</span>
+               <span class="tag-chip">Social Kit</span>
+             </div>
+         </div>
+       </article>
+
+     </div>
+   </div>
+ </section>
+
+ <!-- CONTATTO / FOOTER -->
+ <footer id="contact">
+   <div class="footer-inner">
+     <div class="footer-left">
+       <h2>Facciamo qualcosa di bello.</h2>
+       <p>
+         Scrivimi per collaborazioni, direzione creativa e progetti su misura.
+         Brand piccolo, startup, evento o capsule streetwear? Ci sto.
+       </p>
+
+       <div class="social-row">
+         <a class="social-link" href="mailto:tua-email@example.com">Email</a>
+         <a class="social-link" href="#">Instagram</a>
+         <a class="social-link" href="#">Behance</a>
+         <a class="social-link" href="#">LinkedIn</a>
+       </div>
+     </div>
+
+     <div class="footer-right">
+       <div>Disponibile per nuovi progetti</div>
+       <div>Based in — [la tua città]</div>
+       <div style="margin-top:1rem; font-size:.7rem; opacity:.6;">
+         © <span id="year"></span> Tutti i diritti riservati.
+       </div>
+     </div>
+   </div>
+ </footer>
+
+ <script>
+   // smooth scroll interno
+   document.querySelectorAll('a[href^="#"]').forEach(link => {
+     link.addEventListener("click", e => {
+       const targetId = link.getAttribute("href");
+       const targetEl = document.querySelector(targetId);
+       if (!targetEl) return;
+       e.preventDefault();
+       window.scrollTo({
+         top: targetEl.offsetTop - 70,
+         behavior: "smooth"
+       });
+     });
+   });
+
+   // anno dinamico footer
+   document.getElementById("year").textContent = new Date().getFullYear();
+ </script>
+
+</body>
+</html>
